@@ -1,0 +1,56 @@
+<!-- create-account.component.html -->
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">Créer un nouveau compte</h2>
+
+          <form [formGroup]="accountForm" (ngSubmit)="createAccount()">
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label class="form-label">Type de compte</label>
+                <select class="form-select" formControlName="accountType">
+                  <option [value]="accountType.CURRENT">Compte Courant</option>
+                  <option [value]="accountType.SAVINGS">Compte Épargne</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Devise</label>
+                <select class="form-select" formControlName="currency">
+                  <option value="XAF">Franc CFA (XAF)</option>
+                  <option value="EUR">Euro (EUR)</option>
+                  <option value="USD">Dollar (USD)</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Solde initial</label>
+                <input type="number" class="form-control" formControlName="balance" min="0">
+                <div *ngIf="accountForm.get('balance')?.invalid &&
+                            accountForm.get('balance')?.touched"
+                    class="text-danger small">
+                  Le solde initial doit être positif
+                </div>
+              </div>
+
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-primary btn-lg" [disabled]="accountForm.invalid || isLoading">
+                  <span *ngIf="!isLoading">
+                    <i class="bi bi-plus-circle me-2"></i>
+                    Créer {{ accountForm.value.accountType === accountType.CURRENT ? 'un compte courant' : 'un compte épargne' }}
+                  </span>
+                  <span *ngIf="isLoading">
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                    Création en cours...
+                  </span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<!-- login.component.html -->
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-body p-4 p-md-5">
+          <!-- Message de succès après inscription -->
+          <div *ngIf="message" class="alert alert-success alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+
+          <h2 class="text-center mb-4">Connexion</h2>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="email" class="form-label">Adresse email</label>
+              <input type="email" class="form-control" id="email" formControlName="email"
+                     placeholder="votre@email.com" required>
+              <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+                   class="invalid-feedback">
+                Veuillez entrer une adresse email valide
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+              <input type="password" class="form-control" id="password" formControlName="password"
+                     placeholder="Votre mot de passe" required>
+              <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                   class="invalid-feedback">
+                Le mot de passe est requis
+              </div>
+            </div>
+
+            <div class="d-grid mb-3">
+              <button type="submit" class="btn btn-primary btn-lg"
+                      [disabled]="loginForm.invalid || isLoading">
+                <span *ngIf="!isLoading">
+                  <i class="bi bi-box-arrow-in-right me-2"></i> Se connecter
+                </span>
+                <span *ngIf="isLoading">
+                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                  Connexion en cours...
+                </span>
+              </button>
+            </div>
+
+            <div class="text-center">
+              <p class="small mb-0">
+                Pas encore de compte? <a routerLink="/clients/register" class="text-primary">S'inscrire</a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

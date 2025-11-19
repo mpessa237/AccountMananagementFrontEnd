@@ -1,0 +1,276 @@
+<!-- Bannière d'accueil avec image fiable et texte impactant -->
+<section class="bg-primary text-white py-5 mb-5">
+  <div class="container py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <h1 class="display-4 fw-bold mb-4 animate__animated animate__fadeInLeft">
+          Bienvenue chez <span class="text-warning">Ma Banque</span>
+        </h1>
+        <p class="lead mb-4 animate__animated animate__fadeInLeft">
+          Chez Ma Banque, nous mettons à votre disposition une plateforme bancaire **sécurisée, intuitive et accessible** 24h/24.
+          Que ce soit pour gérer vos comptes, effectuer des transactions ou planifier votre épargne, nous sommes là pour vous accompagner à chaque étape.
+          <strong>Votre sécurité et votre satisfaction sont notre priorité absolue.</strong>
+        </p>
+        <div class="d-grid gap-2 d-md-flex animate__animated animate__fadeInUp">
+          <a routerLink="/clients/register" class="btn btn-warning btn-lg me-md-2">
+            <i class="bi bi-person-plus me-2"></i> Ouvrir un compte
+          </a>
+          <a routerLink="/clients/login" class="btn btn-outline-light btn-lg">
+            <i class="bi bi-box-arrow-in-right me-2"></i> Accéder à mon espace
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-6 animate__animated animate__fadeInRight">
+        <img src="https://picsum.photos/600/400?random=1"
+             alt="Application bancaire moderne et sécurisée"
+             class="img-fluid rounded-3 shadow-lg">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section "Pourquoi nous choisir ?" -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">Pourquoi nous choisir ?</h2>
+      <p class="text-muted">Découvrez ce qui fait de Ma Banque le partenaire idéal pour votre gestion financière.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center p-4">
+            <div class="bg-primary text-white rounded-circle d-inline-flex mb-3" style="width: 60px; height: 60px;">
+              <i class="bi bi-shield-check fs-4 m-auto"></i>
+            </div>
+            <h3 class="h5">Sécurité maximale</h3>
+            <p class="text-muted">
+              Vos données sont protégées par les dernières technologies de chiffrement et d’authentification forte.
+              Nous utilisons des protocoles bancaires internationaux pour garantir la sécurité de chaque transaction.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center p-4">
+            <div class="bg-primary text-white rounded-circle d-inline-flex mb-3" style="width: 60px; height: 60px;">
+              <i class="bi bi-phone fs-4 m-auto"></i>
+            </div>
+            <h3 class="h5">Accessible partout</h3>
+            <p class="text-muted">
+              Accédez à vos comptes et effectuez des opérations bancaires depuis votre ordinateur, tablette ou smartphone.
+              Notre application est optimisée pour une expérience fluide, où que vous soyez.
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body text-center p-4">
+            <div class="bg-primary text-white rounded-circle d-inline-flex mb-3" style="width: 60px; height: 60px;">
+              <i class="bi bi-headset fs-4 m-auto"></i>
+            </div>
+            <h3 class="h5">Support réactif</h3>
+            <p class="text-muted">
+              Notre équipe de support est disponible 7j/7 pour répondre à vos questions et résoudre vos problèmes.
+              Par téléphone, email ou chat, nous sommes là pour vous aider.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section "Nos Services" -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">Nos Services</h2>
+      <p class="text-muted">Des solutions bancaires adaptées à vos besoins.</p>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <img src="https://picsum.photos/600/400?random=2"
+             alt="Gestion de comptes en ligne"
+             class="img-fluid rounded-3 shadow-lg">
+      </div>
+      <div class="col-lg-6">
+        <h3 class="fw-bold mb-4">Gestion de comptes simplifiée</h3>
+        <p class="mb-4">
+          Avec Ma Banque, gérez tous vos comptes depuis une seule interface.
+          Consultez vos soldes, téléchargez vos relevés, et suivez vos dépenses en temps réel.
+          Notre tableau de bord intuitif vous permet de tout contrôler d’un simple clic.
+        </p>
+        <a routerLink="/accounts" class="btn btn-primary">
+          <i class="bi bi-wallet me-2"></i> Voir mes comptes
+        </a>
+      </div>
+    </div>
+    <div class="row g-4 align-items-center mt-2">
+      <div class="col-lg-6 order-lg-2">
+        <img src="https://picsum.photos/600/400?random=3"
+             alt="Transactions sécurisées"
+             class="img-fluid rounded-3 shadow-lg">
+      </div>
+      <div class="col-lg-6 order-lg-1">
+        <h3 class="fw-bold mb-4">Transactions instantanées</h3>
+        <p class="mb-4">
+          Effectuez des virements, dépôts et retraits en quelques secondes, en toute sécurité.
+          Nos systèmes de vérification avancés garantissent que chaque transaction est protégée contre la fraude.
+          Plus besoin d’attendre : vos fonds sont disponibles immédiatement.
+        </p>
+        <a routerLink="/transactions/transfer" class="btn btn-primary">
+          <i class="bi bi-arrow-left-right me-2"></i> Faire un virement
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Témoignages (optionnel) -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold text-primary">Ils nous font confiance</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.pravatar.cc/60?img=1"
+                   alt="Client satisfait"
+                   class="rounded-circle me-3">
+              <div>
+                <h5 class="mb-0">Jean M.</h5>
+                <p class="mb-0 text-muted">Entrepreneur</p>
+              </div>
+            </div>
+            <p class="mb-0">
+              "Grâce à Ma Banque, je peux gérer mes comptes professionnels et personnels en un seul endroit.
+              Le support est toujours disponible et très compétent."
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.pravatar.cc/60?img=2"
+                   alt="Client satisfait"
+                   class="rounded-circle me-3">
+              <div>
+                <h5 class="mb-0">Marie T.</h5>
+                <p class="mb-0 text-muted">Étudiante</p>
+              </div>
+            </div>
+            <p class="mb-0">
+              "L’application est très facile à utiliser, même pour quelqu’un comme moi qui n’est pas très à l’aise avec la technologie.
+              Je recommande sans hésiter !"
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body p-4">
+            <div class="d-flex align-items-center mb-3">
+              <img src="https://i.pravatar.cc/60?img=3"
+                   alt="Client satisfait"
+                   class="rounded-circle me-3">
+              <div>
+                <h5 class="mb-0">Paul D.</h5>
+                <p class="mb-0 text-muted">Retraité</p>
+              </div>
+            </div>
+            <p class="mb-0">
+              "Enfin une banque qui comprend les besoins des seniors !
+              Tout est clair, sécurisé et accessible. Merci pour votre sérieux."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final -->
+<section class="py-5">
+  <div class="container text-center py-5">
+    <h2 class="fw-bold mb-4">Rejoignez-nous dès aujourd’hui</h2>
+    <p class="lead mb-4">
+      Ne perdez plus de temps avec les banques traditionnelles.
+      <strong>Ouvrez votre compte en ligne en quelques minutes</strong> et profitez d’une expérience bancaire moderne, sécurisée et sans frais cachés.
+    </p>
+    <a routerLink="/clients/register" class="btn btn-primary btn-lg px-4 me-2">
+      <i class="bi bi-person-plus me-2"></i> Ouvrir un compte
+    </a>
+    <a routerLink="/clients/login" class="btn btn-outline-primary btn-lg px-4">
+      <i class="bi bi-box-arrow-in-right me-2"></i> Se connecter
+    </a>
+  </div>
+</section>
+
+<!-- Footer complet -->
+<footer class="bg-dark text-white pt-5 pb-4">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase mb-4">Ma Banque</h5>
+        <p class="mb-4">
+          Votre partenaire financier de confiance pour une gestion bancaire moderne, sécurisée et accessible à tous.
+        </p>
+        <div class="mt-4">
+          <a href="#!" class="text-white me-3"><i class="bi bi-facebook fs-5"></i></a>
+          <a href="#!" class="text-white me-3"><i class="bi bi-twitter fs-5"></i></a>
+          <a href="#!" class="text-white me-3"><i class="bi bi-linkedin fs-5"></i></a>
+          <a href="#!" class="text-white"><i class="bi bi-instagram fs-5"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase mb-4">Services</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a routerLink="/accounts" class="text-white text-decoration-none">Comptes</a></li>
+          <li class="mb-2"><a routerLink="/transactions/transfer" class="text-white text-decoration-none">Virements</a></li>
+          <li class="mb-2"><a routerLink="/transactions/deposit" class="text-white text-decoration-none">Dépôts</a></li>
+          <li class="mb-2"><a routerLink="/transactions/withdraw" class="text-white text-decoration-none">Retraits</a></li>
+          <li class="mb-2"><a href="#!" class="text-white text-decoration-none">Épargne</a></li>
+          <li class="mb-2"><a href="#!" class="text-white text-decoration-none">Crédits</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase mb-4">Liens utiles</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><a href="#!" class="text-white text-decoration-none">Aide & Support</a></li>
+          <li class="mb-2"><a href="#!" class="text-white text-decoration-none">FAQ</a></li>
+          <li class="mb-2"><a href="#!" class="text-white text-decoration-none">Tarifs</a></li>
+          <li class="mb-2"><a href="#!" class="text-white text-decoration-none">Sécurité</a></li>
+          <li class="mb-2"><a href="#!" class="text-white text-decoration-none">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+        <h5 class="text-uppercase mb-4">Contact</h5>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="bi bi-geo-alt me-2"></i> Yaoundé, Cameroun</li>
+          <li class="mb-2"><i class="bi bi-envelope me-2"></i> contact@mabanque.cm</li>
+          <li class="mb-2"><i class="bi bi-phone me-2"></i> (+237) 6 99 99 99 99</li>
+          <li class="mb-2"><i class="bi bi-clock me-2"></i> Lundi-Vendredi: 8h-18h</li>
+        </ul>
+      </div>
+    </div>
+    <hr class="my-4">
+    <div class="row">
+      <div class="col-md-6 text-center text-md-start">
+        <p class="mb-0">&copy; 2025 Ma Banque. Tous droits réservés.</p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="#!" class="text-white me-3">Confidentialité</a>
+        <a href="#!" class="text-white me-3">Conditions d'utilisation</a>
+        <a href="#!" class="text-white">Mentions légales</a>
+      </div>
+    </div>
+  </div>
+</footer>

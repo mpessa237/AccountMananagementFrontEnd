@@ -1,0 +1,172 @@
+<div class="container py-5">
+  <!-- En-tête avec fond dégradé -->
+  <div class="text-center mb-5 position-relative">
+    <div class="bg-gradient-primary text-white p-5 rounded-4 mb-4">
+      <h1 class="display-4 fw-bold mb-3">Nos Solutions Bancaires</h1>
+      <p class="lead mb-0">Découvrez nos comptes adaptés à vos besoins</p>
+    </div>
+  </div>
+
+  <!-- Cartes des types de comptes -->
+  <div class="row g-4 mb-5">
+    <!-- Compte Courant -->
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm border-0 account-card current-account">
+        <div class="card-body p-4 d-flex flex-column">
+          <div class="d-flex align-items-center mb-3">
+            <div class="icon-circle bg-primary me-3">
+              <i class="bi bi-cash-stack fs-4"></i>
+            </div>
+            <h3 class="h4 mb-0">Compte Courant</h3>
+          </div>
+          <p class="text-muted mb-4">
+            Idéal pour vos opérations quotidiennes : virements, retraits, paiements par carte.
+          </p>
+          <ul class="list-unstyled mb-4">
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-primary me-2"></i>
+              <span>Carte bancaire internationale incluse</span>
+            </li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-primary me-2"></i>
+              <span>Accès illimité à nos guichets et DAB</span>
+            </li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-primary me-2"></i>
+              <span>Frais de gestion réduits</span>
+            </li>
+          </ul>
+          <div class="mt-auto">
+            <button class="btn btn-primary w-100" (click)="openAccount('CURRENT')">
+              <i class="bi bi-person-plus me-2"></i> Ouvrir un compte courant
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compte Épargne -->
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm border-0 account-card savings-account">
+        <div class="card-body p-4 d-flex flex-column">
+          <div class="d-flex align-items-center mb-3">
+            <div class="icon-circle bg-success me-3">
+              <i class="bi bi-piggy-bank fs-4"></i>
+            </div>
+            <h3 class="h4 mb-0">Compte Épargne</h3>
+          </div>
+          <p class="text-muted mb-4">
+            Faites fructifier vos économies avec des intérêts attractifs et une sécurité optimale.
+          </p>
+          <ul class="list-unstyled mb-4">
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              <span>Taux d'intérêt compétitif (jusqu'à 3%)</span>
+            </li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              <span>Sans frais de gestion</span>
+            </li>
+            <li class="mb-2 d-flex align-items-center">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              <span>Retraits possibles sous conditions</span>
+            </li>
+          </ul>
+          <!-- Dans la carte "Compte Épargne" -->
+          <div class="mt-auto">
+            <button class="btn btn-success w-100" (click)="openAccount('SAVINGS')">
+              <i class="bi bi-person-plus me-2"></i> Ouvrir un compte épargne
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- Section pour consulter un compte (masquée par défaut) -->
+<div class="card mb-5" [class.d-none]="!showAccountLookup">
+  <div class="card-body p-4">
+    <h3 class="mb-4">Consulter un compte</h3>
+    <form [formGroup]="accountLookupForm" (ngSubmit)="lookupAccount()" class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label">Numéro de compte</label>
+        <input type="text" class="form-control" formControlName="accountNumber"
+              placeholder="Ex: BANK12345678" [disabled]="isLoading">
+        <div *ngIf="accountLookupForm.get('accountNumber')?.invalid &&
+                    accountLookupForm.get('accountNumber')?.touched"
+            class="text-danger small">
+          Numéro de compte invalide (8 à 16 caractères alphanumériques)
+        </div>
+      </div>
+      <div class="col-md-4 d-flex align-items-end">
+        <button type="submit" class="btn btn-primary w-100" [disabled]="accountLookupForm.invalid || isLoading">
+          <span *ngIf="!isLoading">
+            <i class="bi bi-search me-2"></i> Rechercher
+          </span>
+          <span *ngIf="isLoading">
+            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+            Recherche...
+          </span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Affichage des résultats -->
+    <div *ngIf="accountInfo" class="mt-4 p-3 bg-light rounded">
+      <h4 class="mb-3">Informations du compte</h4>
+      <div class="row">
+        <div class="col-md-6">
+          <p><strong>Numéro:</strong> {{ accountInfo.accountNumber }}</p>
+          <p><strong>Type:</strong>
+            <span class="badge"
+                  [class.bg-primary]="accountInfo.type === 'CURRENT'"
+                  [class.bg-success]="accountInfo.type === 'SAVINGS'">
+              {{ accountInfo.type === 'CURRENT' ? 'Courant' : 'Épargne' }}
+            </span>
+          </p>
+        </div>
+        <div class="col-md-6">
+          <p><strong>Devise:</strong> {{ accountInfo.currency }}</p>
+          <p><strong>Statut:</strong>
+            <span class="badge" [class.bg-success]="accountInfo.isActive" [class.bg-danger]="!accountInfo.isActive">
+              {{ accountInfo.isActive ? 'Actif' : 'Inactif' }}
+            </span>
+          </p>
+        </div>
+      </div>
+      <div class="mt-3 text-muted small">
+        <i class="bi bi-info-circle me-1"></i>
+        Seules les informations publiques sont affichées.
+      </div>
+    </div>
+
+    <div *ngIf="accountLookupForm.get('accountNumber')?.touched" class="mt-3 text-muted small">
+      <i class="bi bi-info-circle me-1"></i>
+      Vous pouvez consulter les informations publiques d'un compte en entrant son numéro.
+    </div>
+  </div>
+</div>
+
+  <!-- Bouton pour afficher/masquer la recherche de compte -->
+  <div class="text-center">
+    <button class="btn btn-outline-secondary" (click)="toggleAccountLookup()">
+      <i class="bi" [class.bi-eye]="!showAccountLookup" [class.bi-eye-slash]="showAccountLookup"></i>
+      {{ showAccountLookup ? 'Masquer' : 'Consulter un compte existant' }}
+    </button>
+  </div>
+
+  <!-- Section finale avec CTA -->
+  <div class="text-center mt-5 pt-4 border-top">
+    <h2 class="mb-3">Prêt à commencer ?</h2>
+    <p class="text-muted mb-4">Ouvrez un compte en quelques minutes et profitez de nos services bancaires.</p>
+    <!-- Dans la section finale -->
+<div class="d-flex justify-content-center gap-3">
+  <button class="btn btn-primary btn-lg px-4" (click)="openAccount('CURRENT')">
+    <i class="bi bi-person-plus me-2"></i> Ouvrir un compte
+  </button>
+  <a routerLink="/clients/login" class="btn btn-outline-primary btn-lg px-4">
+    <i class="bi bi-box-arrow-in-right me-2"></i> Me connecter
+  </a>
+</div>
+  </div>
+</div>
